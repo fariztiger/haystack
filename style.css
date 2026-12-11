@@ -491,7 +491,8 @@ button {
     var(--bg);
 }
 
-/* scrim: keeps the copy crisp where it sits over the image */
+/* light scrim: only takes the edge off the image so text stays legible,
+   the picture itself keeps showing behind the title */
 .hero::before {
   content: "";
   position: absolute;
@@ -500,10 +501,10 @@ button {
   pointer-events: none;
   background: linear-gradient(
     100deg,
-    var(--bg) 0%,
-    rgba(10, 10, 11, 0.94) 36%,
-    rgba(10, 10, 11, 0.55) 58%,
-    rgba(10, 10, 11, 0) 78%
+    rgba(10, 10, 11, 0.8) 0%,
+    rgba(10, 10, 11, 0.55) 40%,
+    rgba(10, 10, 11, 0.25) 66%,
+    rgba(10, 10, 11, 0) 85%
   );
 }
 
@@ -525,6 +526,7 @@ button {
 
 .hero-copy {
   max-width: 660px;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.8);
 }
 
 /* the image lives behind the headline: screen-blended so its near-black
@@ -534,18 +536,19 @@ button {
   inset: 0;
   margin: 0;
   pointer-events: none;
-  opacity: 0.8;
+  opacity: 0.85;
   mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(ellipse 74% 80% at 67% 42%, #000 32%, transparent 78%);
-  mask-image: radial-gradient(ellipse 74% 80% at 67% 42%, #000 32%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 92% at 54% 44%, #000 45%, transparent 88%);
+  mask-image: radial-gradient(ellipse 90% 92% at 54% 44%, #000 45%, transparent 88%);
 }
 
 .hero-visual img {
   position: absolute;
-  top: -8%;
-  right: -5%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
   display: block;
-  width: min(82%, 1150px);
+  width: min(98%, 1560px);
   height: auto;
 }
 
@@ -580,6 +583,7 @@ button {
   font-stretch: 118%;
   line-height: 1.02;
   letter-spacing: -0.02em;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.75), 0 0 60px rgba(10, 10, 11, 0.6);
 }
 
 .hero-title em {
@@ -595,6 +599,10 @@ button {
   font-size: 17px;
   line-height: 1.6;
   color: var(--muted);
+}
+
+.hero-sub + .hero-sub {
+  margin-top: 14px;
 }
 
 .hero-sub b {
@@ -616,7 +624,7 @@ button {
   padding: 11px 22px;
   border: 1px solid var(--hair-2);
   border-radius: 999px;
-  background: transparent;
+  background: rgba(10, 10, 11, 0.55);
   color: var(--text);
   font: 450 15px/1 "Saira", system-ui, sans-serif;
   font-stretch: 96%;
@@ -895,23 +903,23 @@ button {
 
 /* ============ responsive (new sections) ============ */
 @media (max-width: 980px) {
-  /* heavier scrim on small screens where the text sits right on the image */
+  /* softer vertical scrim on small screens: image still reads behind the title */
   .hero::before {
     background: linear-gradient(
       180deg,
-      rgba(10, 10, 11, 0.72) 0%,
-      rgba(10, 10, 11, 0.9) 55%,
+      rgba(10, 10, 11, 0.6) 0%,
+      rgba(10, 10, 11, 0.8) 60%,
       var(--bg) 100%
     );
   }
 
   .hero-visual {
-    opacity: 0.5;
+    opacity: 0.6;
   }
 
   .hero-visual img {
-    right: -20%;
-    width: 130%;
+    left: 46%;
+    width: 150%;
   }
 }
 
