@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haystack — searching for a needle in my GitHub activity</title>
+  <meta name="description"
+    content="Fariz Tiger is looking for a partner to build a Solana / blockchain project. 413 repositories, scanned live by a laser inspection line driven by real GitHub activity.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <!-- ============ hero: the recruitment pitch ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-eyebrow"><i></i> operator fariztiger &middot; github inspection line</span>
+      <h1 class="hero-title">Searching for a<br><em>needle</em> in a haystack.</h1>
+      <p class="hero-sub">413 repositories sit in this haystack. The line below runs them through a live
+        laser inspection &mdash; <b>the wave is my real commit activity</b>, and every pass of the beam
+        inspects one repo. I&rsquo;m looking for a partner to build a <b>Solana</b> (or any chain)
+        project with.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="mailto:tigerhyip@gmail.com">tigerhyip@gmail.com</a>
+        <a class="btn" href="https://t.me/fariztiger" target="_blank" rel="noopener">Telegram &middot; t.me/fariztiger</a>
+        <a class="btn" href="https://github.com/fariztiger" target="_blank" rel="noopener">GitHub &middot; fariztiger</a>
+      </div>
+      <ul class="hero-stats" id="hero-stats">
+        <li><b id="hs-repos">413</b><span>repositories</span></li>
+        <li><b id="hs-own">89</b><span>my own</span></li>
+        <li><b id="hs-commits">157</b><span>commits / 52w</span></li>
+        <li><b id="hs-since">2016</b><span>shipping since</span></li>
+      </ul>
+    </div>
+    <a class="hero-scroll" href="#line" aria-label="Scroll to the inspection line">&darr; watch the scan</a>
+  </section>
+
+  <!-- ============ the inspection line ============ -->
+  <div class="app" id="app">
+    <header class="top">
+      <span class="mark">HAYSTACK</span>
+      <span class="where">github.com/fariztiger &middot; needle search, line 1</span>
+      <span class="armed"><i></i><span id="armed">Laser armed</span></span>
+      <span class="spacer"></span>
+      <span class="clock" id="clock">--:--:--</span>
+      <button class="pause" id="pause" type="button" aria-pressed="false">Pause line</button>
+    </header>
+
+    <main class="main">
+      <section class="reading" aria-label="Current reading">
+        <div class="verdict-row">
+          <span class="part" id="part">repo</span>
+          <span class="verdict pass" id="verdict" aria-live="polite">Active</span>
+          <span class="meta" id="meta">pushed --</span>
+          <span class="replay" id="replay">Replaying an earlier repo <button type="button" id="live">Back to
+            live</button></span>
+        </div>
+        <div class="plot" id="plot">
+          <canvas id="spec" role="img"
+            aria-label="Commit activity of the inspected repo over the last 52 weeks"></canvas>
+          <div class="readout" id="readout" aria-hidden="true"></div>
+        </div>
+        <div class="barcode"><canvas id="bars" aria-hidden="true"></canvas></div>
+      </section>
+
+      <aside class="side">
+        <div>
+          <h2>Repository <span>live from github</span></h2>
+          <ul class="tiles" id="tiles"></ul>
+        </div>
+        <div>
+          <h2>Scan telemetry <span>52-week window</span></h2>
+          <ul class="laser" id="laser"></ul>
+        </div>
+        <div class="totals"><span>Scanned <b id="t-parts">0</b></span><span>Per minute <b id="t-ppm">0</b></span><span>Active
+          rate <b id="t-pass">0</b></span></div>
+      </aside>
+    </main>
+
+    <section class="line" id="line" aria-label="Repository line. Select an inspected repo to replay its reading.">
+      <canvas id="belt" aria-hidden="true"></canvas>
+      <div class="line-head">
+        <h2>Inspected</h2>
+        <h2>Next up</h2>
+      </div>
+      <div class="hits" id="hits"></div>
+      <div class="tip" id="tip"></div>
+    </section>
+  </div>
+
+  <!-- ============ pitch: operator + opening ============ -->
+  <section class="pitch">
+    <div class="pitch-col">
+      <h2 class="sec-label">The operator</h2>
+      <p class="pitch-lead">&ldquo;blockchain enthusiast, primarily working in the Neuroscience field, eager to
+        deep dive into the mystical of technology.&rdquo;</p>
+      <p>That&rsquo;s my GitHub bio &mdash; and the commit log backs it up. Since 2016 I&rsquo;ve shipped
+        <b id="p-repos">413</b> repositories: agentic tooling, trading systems, web3 security labs,
+        medical-AI experiments and Solana projects like <b>sovereign-predict</b> and
+        <b>sovereign-shield</b>. I build full-stack &mdash; TypeScript, JavaScript, Python &mdash; and I
+        keep the line running.</p>
+      <p class="pitch-note">The dashboard above is fed by a snapshot of the GitHub API: real repos, real
+        52-week commit activity, no fake numbers.</p>
+    </div>
+    <div class="pitch-col">
+      <h2 class="sec-label">The opening</h2>
+      <p class="pitch-lead">One partner. One project. Built in the open.</p>
+      <ul class="opening">
+        <li><b>The project</b><span>Solana-first, chain-agnostic friendly &mdash; we pick the sharpest
+            problem together and ship it.</span></li>
+        <li><b>You bring</b><span>code (Rust / Anchor / TS a plus), design, or growth &mdash; whatever
+            complements the line.</span></li>
+        <li><b>I bring</b><span>full-time grind, full-stack build, infra, and a five-year shipping
+            record you can audit above.</span></li>
+        <li><b>The terms</b><span>real partnership, remote, async-friendly &mdash; discussed
+            seriously with anyone who reaches out.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ recent signals ============ -->
+  <section class="signals">
+    <h2 class="sec-label">Recent signals <span id="sig-date">from the github event feed</span></h2>
+    <ul class="signal-list" id="signal-list"></ul>
+  </section>
+
+  <!-- ============ contact ============ -->
+  <section class="contact">
+    <h2 class="contact-title">Think you&rsquo;re the <em>needle</em>?</h2>
+    <p class="contact-sub">Serious builders only &mdash; tell me what you&rsquo;d ship first.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="mailto:tigerhyip@gmail.com">tigerhyip@gmail.com</a>
+      <a class="btn" href="https://t.me/fariztiger" target="_blank" rel="noopener">Telegram &middot; t.me/fariztiger</a>
+      <a class="btn" href="https://github.com/fariztiger" target="_blank" rel="noopener">GitHub &middot; fariztiger</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>haystack &mdash; searching for a needle</span>
+    <span id="foot-data">github data snapshot</span>
+    <span>visuals after <a href="https://codepen.io/fariztiger/pen/xbdeXQG" target="_blank"
+        rel="noopener">spectral line (codepen)</a></span>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
