@@ -536,8 +536,9 @@ button {
   inset: 0;
   margin: 0;
   pointer-events: none;
-  opacity: 0.85;
+  opacity: 0.55;
   mix-blend-mode: screen;
+  filter: brightness(0.92);
   -webkit-mask-image: radial-gradient(ellipse 90% 92% at 54% 44%, #000 45%, transparent 88%);
   mask-image: radial-gradient(ellipse 90% 92% at 54% 44%, #000 45%, transparent 88%);
 }
@@ -914,7 +915,7 @@ button {
   }
 
   .hero-visual {
-    opacity: 0.6;
+    opacity: 0.45;
   }
 
   .hero-visual img {
