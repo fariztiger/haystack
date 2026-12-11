@@ -478,6 +478,8 @@ button {
 /* ============ hero ============ */
 .hero {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 78vh;
   display: flex;
   flex-direction: column;
@@ -487,6 +489,22 @@ button {
     radial-gradient(1200px 500px at 80% -10%, rgba(255, 59, 122, 0.07), transparent 60%),
     radial-gradient(900px 420px at 10% 110%, rgba(94, 230, 168, 0.05), transparent 60%),
     var(--bg);
+}
+
+/* scrim: keeps the copy crisp where it sits over the image */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    var(--bg) 0%,
+    rgba(10, 10, 11, 0.94) 36%,
+    rgba(10, 10, 11, 0.55) 58%,
+    rgba(10, 10, 11, 0) 78%
+  );
 }
 
 .hero::after {
@@ -499,38 +517,36 @@ button {
 
 .hero-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 1180px;
   margin: 0 auto;
   width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 56px;
-  align-items: center;
 }
 
+.hero-copy {
+  max-width: 660px;
+}
+
+/* the image lives behind the headline: screen-blended so its near-black
+   areas melt into the page, edges fade out through a soft mask */
 .hero-visual {
+  position: absolute;
+  inset: 0;
   margin: 0;
-  min-width: 0;
+  pointer-events: none;
+  opacity: 0.78;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 66% 36%, #000 30%, transparent 76%);
+  mask-image: radial-gradient(ellipse 72% 78% at 66% 36%, #000 30%, transparent 76%);
 }
 
 .hero-visual img {
+  position: absolute;
+  top: -8%;
+  right: -5%;
   display: block;
-  width: 100%;
+  width: min(82%, 1150px);
   height: auto;
-  border-radius: 12px;
-  border: 1px solid var(--hair-2);
-  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.55);
-}
-
-.hero-visual figcaption {
-  margin-top: 10px;
-  font-size: 12.5px;
-  font-stretch: 80%;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--dim);
-  text-align: right;
 }
 
 .hero-eyebrow {
@@ -879,17 +895,23 @@ button {
 
 /* ============ responsive (new sections) ============ */
 @media (max-width: 980px) {
-  .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 40px;
+  /* heavier scrim on small screens where the text sits right on the image */
+  .hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 11, 0.72) 0%,
+      rgba(10, 10, 11, 0.9) 55%,
+      var(--bg) 100%
+    );
   }
 
   .hero-visual {
-    order: 2;
+    opacity: 0.5;
   }
 
-  .hero-visual figcaption {
-    text-align: left;
+  .hero-visual img {
+    right: -20%;
+    width: 130%;
   }
 }
 
